@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNEB UACE 2026 Candidate Support Portal</title>
+  <!-- Load Tailwind CSS for responsive layout & institutional styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            unebNavy: '#0B2240',
+            unebNavyDark: '#061529',
+            unebGold: '#F4B400',
+            unebCrimson: '#B91C1C',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom styling to enforce square bullets strictly as requested in specifications */
+    ul.square-list {
+      list-style-type: square;
+      padding-left: 1.5rem;
+    }
+    ul.square-list li::marker {
+      color: #0B2240;
+      font-size: 1.15em;
+    }
+    /* Custom styling for ordered steps */
+    ol.steps-list {
+      list-style-type: decimal;
+      padding-left: 1.5rem;
+    }
+    ol.steps-list li::marker {
+      font-weight: 700;
+      color: #0B2240;
+    }
+    /* Smooth view transitions */
+    .page-view {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Uganda National Colors Top Accent Bar -->
+  <div class="w-full h-1.5 flex">
+    <div class="flex-1 bg-black"></div>
+    <div class="flex-1 bg-unebGold"></div>
+    <div class="flex-1 bg-unebCrimson"></div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER & CONSISTENT NAVIGATION BAR (<header> and <nav>)
+       ===================================================================== -->
+  <header class="bg-unebNavy text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Brand & Emblem Row -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 border-b border-slate-700/80 gap-4">
+        <div class="flex items-center space-x-3.5">
+          <!-- Official-style UNEB Crest SVG Emblem -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-unebGold/50 flex items-center justify-center shrink-0 p-1.5 shadow-inner">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UNEB Official Emblem">
+              <!-- Shield Base -->
+              <path d="M32 4L10 13V30C10 44.8 19.4 57.6 32 61C44.6 57.6 54 44.8 54 30V13L32 4Z" fill="#061529" stroke="#F4B400" stroke-width="3"/>
+              <!-- Open Book Symbolizing Assessment & Knowledge -->
+              <path d="M18 27C22 25 28 26 32 29C36 26 42 25 46 27V41C42 39 36 40 32 43C28 40 22 39 18 41V27Z" fill="#FFFFFF" stroke="#F4B400" stroke-width="1.5"/>
+              <line x1="32" y1="29" x2="32" y2="43" stroke="#0B2240" stroke-width="2"/>
+              <!-- Torch / Sun Rays at Top -->
+              <circle cx="32" cy="17" r="4" fill="#F4B400"/>
+              <path d="M32 10V12M25 13L26.5 14.5M39 13L37.5 14.5" stroke="#F4B400" stroke-width="2" stroke-linecap="round"/>
+              <!-- Bottom Ribbon Accent -->
+              <path d="M22 49H42" stroke="#B91C1C" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-unebGold">Uganda National Examinations Board</p>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+              UNEB UACE 2026 Candidate Support Portal
+            </h1>
+          </div>
+        </div>
+
+        <!-- Quick Toll-Free Hotline & Project Source Code Inspector Button -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-unebNavyDark/90 border border-slate-700 rounded-lg px-3 py-1.5 text-xs">
+            <span class="text-slate-300 block">Toll-Free Support Line</span>
+            <span class="font-bold text-unebGold text-sm">0800-111-427 / 0800-211-077</span>
+          </div>
+          <button
+            onclick="toggleCodeModal(true)"
+            class="bg-unebGold hover:bg-amber-400 text-unebNavyDark font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer"
+            title="Inspect and copy individual HTML & CSS files for your project folder"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            <span>Folder Files (4 Pages)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Bar (<nav>) -->
+      <nav aria-label="Main Portal Navigation" class="py-2.5 overflow-x-auto">
+        <ul class="flex items-center space-x-1 sm:space-x-2 min-w-max">
+          <li>
+            <a href="#index.html" data-page="index" onclick="navigateTo('index', event)"
+               class="nav-link active-nav px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-unebGold text-unebNavyDark shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>Home (index.html)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#timetable.html" data-page="timetable" onclick="navigateTo('timetable', event)"
+               class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Timetable (timetable.html)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#guidelines.html" data-page="guidelines" onclick="navigateTo('guidelines', event)"
+               class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Guidelines (guidelines.html)</span>
+            </a>
+          </li>
+          <li>
+            <a href="#helpdesk.html" data-page="helpdesk" onclick="navigateTo('helpdesk', event)"
+               class="nav-link px-4 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <span>Help Desk &amp; Malpractice (helpdesk.html)</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active File Breadcrumb Indicator -->
+  <div class="bg-slate-200/80 border-b border-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
+      <div class="flex items-center space-x-2">
+        <span class="font-semibold text-unebNavy">Current Page File:</span>
+        <code id="current-file-badge" class="bg-white border border-slate-300 px-2 py-0.5 rounded font-mono text-unebNavy font-bold">uneb-uace-2026-portal/index.html</code>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span>UACE 2026 Examination Session Active &bull; Official Candidate Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER (<main>)
+       ===================================================================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ===================================================================
+         VIEW 1: HOME PAGE (index.html) - Default Active View
+         =================================================================== -->
+    <div id="page-index" class="page-view space-y-8">
+
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-unebNavy via-unebNavy to-slate-800 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-700 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block bg-unebGold text-unebNavyDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Official Candidate &amp; Parent Information Desk
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+            Welcome to the UACE 2026 Examination Support Portal
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
+            Find verified Uganda Advanced Certificate of Education (UACE) 2026 paper schedules, mandatory examination room checklists, and confidential channels to report examination malpractice directly to UNEB Security.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="navigateTo('timetable', event)" class="bg-unebGold hover:bg-amber-400 text-unebNavyDark font-bold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
+              Check 2026 Timetable &rarr;
+            </button>
+            <button onclick="navigateTo('helpdesk', event)" class="bg-unebCrimson hover:bg-red-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
+              Report Malpractice Confidentially
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Portal Introduction & Ordered List of Examination Day Steps -->
+      <section aria-labelledby="section-intro-steps" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-unebNavy bg-blue-50 px-2.5 py-1 rounded-md">Candidate Briefing</span>
+          <h2 id="section-intro-steps" class="text-xl sm:text-2xl font-bold text-unebNavy mt-2">
+            Portal Overview &amp; Mandatory Steps on the Day of an Examination Paper
+          </h2>
+        </div>
+
+        <p class="text-slate-700 leading-relaxed mb-6">
+          The <strong>UNEB UACE 2026 Candidate Support Portal</strong> has been established by the Uganda National Examinations Board to provide candidates, parents, guardians, and school heads with instant, reliable guidance throughout the Senior Six national examination period. To ensure a smooth, stress-free, and fair assessment experience, every candidate must strictly follow the six sequential steps outlined below on the day of each scheduled paper:
+        </p>
+
+        <div class="bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-unebNavy mb-4">
+            Step-by-Step Procedure on Examination Day:
+          </h3>
+          <!-- Ordered List (<ol>) of 6 Steps -->
+          <ol class="steps-list space-y-3.5 text-slate-800 text-sm sm:text-base">
+            <li class="pl-2">
+              <strong class="text-unebNavy">Arrive at the Examination Centre Early:</strong> Report to your designated UACE examination centre at least <strong>30 minutes before</strong> the official start time (8:30 AM for morning papers and 1:30 PM for afternoon papers) for pre-entry briefing.
+            </li>
+            <li class="pl-2">
+              <strong class="text-unebNavy">Present Valid Identification Documents:</strong> Display your official <strong>UNEB UACE 2026 Registration Card</strong> alongside your valid School Identity Card to the Chief Invigilator at the hall entrance.
+            </li>
+            <li class="pl-2">
+              <strong class="text-unebNavy">Undergo Mandatory Security Screening:</strong> Submit calmly to physical metal-detector screening and frisking by authorized invigilators, ensuring no unauthorized electronic gadgets or notes are carried inside.
+            </li>
+            <li class="pl-2">
+              <strong class="text-unebNavy">Locate Your Assigned Desk &amp; Verify Paper Code:</strong> Sit quietly at the desk bearing your exact Index Number and carefully verify that the subject name, paper number, and code on the question paper match your timetable entry.
+            </li>
+            <li class="pl-2">
+              <strong class="text-unebNavy">Complete Answer Booklet Particulars Accurately:</strong> Write your full name, Centre Number, and Personal Index Number clearly in the designated spaces on every answer booklet and supplementary sheet before starting.
+            </li>
+            <li class="pl-2">
+              <strong class="text-unebNavy">Stop Writing Immediately &amp; Remain Seated:</strong> Put down your pen the instant the invigilator announces the end of the paper and remain completely silent at your desk until all scripts have been collected and counted.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Unordered List with Square Bullets (Permitted & Prohibited Items) -->
+      <section aria-labelledby="section-items-checklist" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md">Examination Room Inspection</span>
+          <h2 id="section-items-checklist" class="text-xl sm:text-2xl font-bold text-unebNavy mt-2">
+            Items Advised to Carry or Not to Carry into the Examination Room
+          </h2>
+        </div>
+
+        <p class="text-slate-700 leading-relaxed mb-5">
+          Candidates are inspected prior to entering the examination hall. Possession of any banned item inside the examination room constitutes examination malpractice. Review the official checklist below carefully before leaving home or the dormitory:
+        </p>
+
+        <!-- Unordered List (<ul>) explicitly styled with square bullets -->
+        <ul class="square-list space-y-3 text-slate-800 text-sm sm:text-base bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200">
+          <li>
+            <span class="inline-block font-bold text-emerald-700 uppercase text-xs bg-emerald-100 px-2 py-0.5 rounded mr-1.5">Carry</span>
+            <strong>Blue or Black Ballpoint Pens &amp; HB Pencils:</strong> At least two reliable blue or black ink pens for writing answers, plus sharpened HB pencils and a clean eraser for diagrams and graphs.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-emerald-700 uppercase text-xs bg-emerald-100 px-2 py-0.5 rounded mr-1.5">Carry</span>
+            <strong>Clear Transparent Geometry Set &amp; Ruler:</strong> A standard mathematical set contained in a transparent plastic pouch or unlabelled tin, along with a 30 cm transparent ruler.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-emerald-700 uppercase text-xs bg-emerald-100 px-2 py-0.5 rounded mr-1.5">Carry</span>
+            <strong>Non-Programmable Scientific Calculator:</strong> Permitted strictly for subjects where allowed by UNEB regulations (such as Mathematics, Physics, Chemistry, Biology, Economics, and Entrepreneurship).
+          </li>
+          <li>
+            <span class="inline-block font-bold text-emerald-700 uppercase text-xs bg-emerald-100 px-2 py-0.5 rounded mr-1.5">Carry</span>
+            <strong>UNEB Registration Card &amp; School ID:</strong> Original laminated or printed examination registration slip required for candidate verification during every session.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-unebCrimson uppercase text-xs bg-red-100 px-2 py-0.5 rounded mr-1.5">Do Not Carry</span>
+            <strong>Mobile Phones, Smartwatches &amp; Earbuds:</strong> All telecommunication devices, smart fitness bands, Bluetooth earpieces, and wireless transmitters are strictly prohibited inside the examination centre.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-unebCrimson uppercase text-xs bg-red-100 px-2 py-0.5 rounded mr-1.5">Do Not Carry</span>
+            <strong>Loose Rough Paper, Notebooks &amp; Textbooks:</strong> Candidates must not bring personal scrap paper, revision pamphlets, or sticky notes; all rough work must be done inside the official UNEB answer booklet.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-unebCrimson uppercase text-xs bg-red-100 px-2 py-0.5 rounded mr-1.5">Do Not Carry</span>
+            <strong>Programmable Calculators &amp; Formula Sheets:</strong> Calculators capable of storing text, algebraic formulas, or communicating wirelessly, as well as unauthorized mathematical tables, are banned.
+          </li>
+          <li>
+            <span class="inline-block font-bold text-unebCrimson uppercase text-xs bg-red-100 px-2 py-0.5 rounded mr-1.5">Do Not Carry</span>
+            <strong>Opaque Pencil Cases &amp; Correction Fluid (Tipp-Ex):</strong> Non-transparent pouches and liquid correction fluid are forbidden; errors should be crossed out neatly with a single horizontal line.
+          </li>
+        </ul>
+      </section>
+
+      <!-- OFFICIAL MALPRACTICE REMINDER ARTICLE (<article>) -->
+      <article aria-labelledby="article-malpractice-warning" class="bg-red-50/90 border-l-4 border-unebCrimson rounded-r-2xl rounded-l-md shadow-sm p-6 sm:p-8 border-y border-r border-red-200">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-unebCrimson text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-unebCrimson">Public Notice &bull; Office of the Executive Director</span>
+            <h2 id="article-malpractice-warning" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Official UNEB Warning Against Examination Malpractice (UACE 2026)
+            </h2>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-slate-800 text-sm sm:text-base leading-relaxed">
+          <p>
+            The Uganda National Examinations Board (UNEB) reminds all UACE 2026 candidates, parents, teachers, and school administrators that integrity is the cornerstone of national assessment. Any form of examination malpractice—including smuggling unauthorized notes or electronic devices into the hall, impersonation, collusion, copying from another candidate, or circulating fake examination papers on social media—is a grave offence that undermines the credibility of Uganda's education qualifications.
+          </p>
+          <p>
+            Under the <strong>UNEB Act, Cap 259 (2021)</strong>, involvement in examination malpractice attracts severe statutory penalties. Candidates found guilty will have their <strong>entire UACE 2026 examination results cancelled</strong> without exception, and may be barred from sitting future UNEB examinations. Furthermore, any person—including parents, teachers, or external agents—caught aiding, abetting, or distributing purported examination materials faces immediate arrest, criminal prosecution, a fine of up to 1,000 currency points (UGX 20,000,000), or imprisonment for up to five years, or both.
+          </p>
+          <p>
+            UNEB urges all honest candidates and members of the public to protect the value of their hard work by reporting any suspected malpractice, extortion, or breach of examination security immediately. Whistleblowers are fully protected under the law and can submit confidential reports via our <a href="#helpdesk.html" onclick="navigateTo('helpdesk', event)" class="text-unebCrimson font-bold underline hover:text-red-800">Online Malpractice Reporting Desk</a> or by calling our 24-hour toll-free lines.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: EXAMINATION TIMETABLE (timetable.html)
+         =================================================================== -->
+    <div id="page-timetable" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-unebNavy bg-blue-50 px-2.5 py-1 rounded-md">Official Schedule</span>
+            <h2 class="text-2xl font-extrabold text-unebNavy mt-1">UACE 2026 Examination Timetable</h2>
+            <p class="text-sm text-slate-600 mt-1">Morning sessions start at <strong>9:00 AM</strong>; Afternoon sessions start at <strong>2:00 PM</strong>.</p>
+          </div>
+          <!-- Search & Session Filter -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="text"
+              id="timetable-search"
+              oninput="filterTimetable()"
+              placeholder="Search subject or code (e.g. P425, Physics)..."
+              class="px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-unebNavy w-full sm:w-64"
+            >
+            <select
+              id="timetable-session-filter"
+              onchange="filterTimetable()"
+              class="px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-unebNavy"
+            >
+              <option value="ALL">All Sessions</option>
+              <option value="Morning">Morning (9:00 AM)</option>
+              <option value="Afternoon">Afternoon (2:00 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Timetable Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-unebNavy text-white">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 text-left font-bold">Date (2026)</th>
+                <th scope="col" class="px-4 py-3.5 text-left font-bold">Session &amp; Time</th>
+                <th scope="col" class="px-4 py-3.5 text-left font-bold">Paper Code</th>
+                <th scope="col" class="px-4 py-3.5 text-left font-bold">Subject &amp; Paper Title</th>
+                <th scope="col" class="px-4 py-3.5 text-left font-bold">Duration</th>
+              </tr>
+            </thead>
+            <tbody id="timetable-body" class="divide-y divide-slate-200 bg-white">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+        <p id="timetable-empty" class="hidden text-center text-slate-500 py-8 text-sm">
+          No matching UACE 2026 papers found for your search filter.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 3: RULES & GUIDELINES (guidelines.html)
+         =================================================================== -->
+    <div id="page-guidelines" class="page-view hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-unebNavy bg-blue-50 px-2.5 py-1 rounded-md">Candidate Conduct &amp; Support</span>
+          <h2 class="text-2xl font-extrabold text-unebNavy mt-1">UACE 2026 Examination Rules &amp; Special Accommodations</h2>
+          <p class="text-sm text-slate-600 mt-1">Mandatory regulations governing dress code, late arrival, illness, and Special Needs Education (SNE) support.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-lg text-unebNavy mb-2">1. Dress Code &amp; Identification</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              School candidates must appear in full, clean official school uniform without pockets stuffed with papers or bulky jackets. Private candidates must dress decently and present a valid National ID or Passport alongside their UNEB Registration Slip.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-lg text-unebNavy mb-2">2. Policy on Late Arrival</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              A candidate arriving more than <strong>15 minutes</strong> after the start of an examination may be admitted only at the Chief Invigilator's discretion with a written explanation, and will not be granted extra time. Arrivals past 30 minutes are barred.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-lg text-unebNavy mb-2">3. Special Needs Education (SNE) Candidates</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Registered SNE candidates (visually impaired, hearing impaired, or physically handicapped) are entitled to <strong>45 minutes of extra time</strong> per paper, Braille/large-print question papers, and approved transcribers or sign-language interpreters.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="font-bold text-lg text-unebNavy mb-2">4. Medical Emergencies During Exams</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              If a candidate falls suddenly ill during a paper, they must alert the invigilator immediately without disturbing others. The Centre Supervisor will document the incident and coordinate supervised medical attention.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 4: HELP DESK & MALPRACTICE REPORTING (helpdesk.html)
+         =================================================================== -->
+    <div id="page-helpdesk" class="page-view hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Malpractice Reporting Form -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="border-b border-slate-200 pb-4 mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-unebCrimson bg-red-50 px-2.5 py-1 rounded-md">Confidential Whistleblower Portal</span>
+            <h2 class="text-2xl font-extrabold text-unebNavy mt-1">Report Examination Malpractice or Inquiry</h2>
+            <p class="text-sm text-slate-600 mt-1">All reports are routed directly to the UNEB Security &amp; Investigations Unit. You may submit anonymously.</p>
+          </div>
+
+          <form id="malpractice-form" onsubmit="handleReportSubmit(event)" class="space-y-4">
+            <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <div>
+                <span class="font-semibold text-sm text-unebNavy block">Submit Anonymously</span>
+                <span class="text-xs text-slate-500">Hide your name and phone number from the report record</span>
+              </div>
+              <input type="checkbox" id="anonymous-toggle" onchange="toggleAnonymousFields()" class="w-5 h-5 accent-unebNavy rounded cursor-pointer">
+            </div>
+
+            <div id="reporter-identity-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="reporter-name" class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Name (Optional)</label>
+                <input type="text" id="reporter-name" placeholder="e.g. Namukasa Sarah" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-unebNavy focus:outline-none">
+              </div>
+              <div>
+                <label for="reporter-phone" class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Contact (Optional)</label>
+                <input type="tel" id="reporter-phone" placeholder="e.g. 0772-000000" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-unebNavy focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="report-category" class="block text-xs font-bold uppercase text-slate-700 mb-1">Issue Category *</label>
+                <select id="report-category" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-unebNavy focus:outline-none">
+                  <option value="Suspected Malpractice / Leakage">Suspected Malpractice / Fake Papers</option>
+                  <option value="Unauthorized Devices / Smuggling">Unauthorized Phones / Notes in Hall</option>
+                  <option value="Impersonation">Candidate Impersonation</option>
+                  <option value="Timetable / Registration Query">Timetable or Index Number Query</option>
+                </select>
+              </div>
+              <div>
+                <label for="center-info" class="block text-xs font-bold uppercase text-slate-700 mb-1">Centre Number / District *</label>
+                <input type="text" id="center-info" required placeholder="e.g. U0001 - Kampala" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-unebNavy focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label for="incident-details" class="block text-xs font-bold uppercase text-slate-700 mb-1">Detailed Description *</label>
+              <textarea id="incident-details" rows="4" required placeholder="Provide specific details including subject paper, date, time, and individuals or platforms involved..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-unebNavy focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto bg-unebCrimson hover:bg-red-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition cursor-pointer">
+              Submit Confidential Report
+            </button>
+          </form>
+
+          <!-- Confirmation Message Box (Replaces alert()) -->
+          <div id="report-confirmation" class="hidden mt-5 bg-emerald-50 border border-emerald-300 text-emerald-900 p-4 rounded-xl text-sm">
+            <p class="font-bold text-base mb-1">Report Logged Successfully!</p>
+            <p>Reference Ticket: <code id="ticket-ref" class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-200">UNEB-2026-8492</code>. Thank you for safeguarding the integrity of Uganda's national examinations.</p>
+          </div>
+        </div>
+
+        <!-- Regional Support Contacts -->
+        <div class="bg-unebNavy text-white rounded-2xl shadow-sm p-6 space-y-5 h-fit">
+          <h3 class="text-lg font-extrabold text-unebGold border-b border-slate-700 pb-3">Direct UNEB Help Desks</h3>
+          <div class="space-y-4 text-sm">
+            <div>
+              <p class="text-slate-300 text-xs uppercase font-bold">24/7 Malpractice Toll-Free</p>
+              <p class="font-bold text-base">0800-111-427 / 0800-211-077</p>
+            </div>
+            <div>
+              <p class="text-slate-300 text-xs uppercase font-bold">Candidate Registration &amp; Bio-Data</p>
+              <p class="font-semibold">+256 (0) 417-773-100</p>
+            </div>
+            <div>
+              <p class="text-slate-300 text-xs uppercase font-bold">WhatsApp Whistleblower Desk</p>
+              <p class="font-semibold">+256 (0) 772-410-876</p>
+            </div>
+            <div>
+              <p class="text-slate-300 text-xs uppercase font-bold">Official Email</p>
+              <p class="font-semibold text-unebGold">uneb@uneb.ac.ug</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       CONSISTENT INSTITUTIONAL FOOTER (<footer>)
+       ===================================================================== -->
+  <footer class="bg-unebNavyDark text-slate-300 border-t-4 border-unebGold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <!-- Column 1: Portal Contact Details -->
+        <div>
+          <h3 class="text-white font-bold text-base mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 bg-unebGold rounded-full"></span>
+            Portal Contact Details
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li><strong>Toll-Free Lines:</strong> 0800-111-427 / 0800-211-077</li>
+            <li><strong>Main Switchboard:</strong> +256 (0) 417-773-100 / +256 (0) 312-260-753</li>
+            <li><strong>Support Email:</strong> <a href="mailto:uneb@uneb.ac.ug" class="text-unebGold hover:underline">uneb@uneb.ac.ug</a></li>
+            <li><strong>Official Website:</strong> <span class="text-slate-200">www.uneb.ac.ug</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Physical Address -->
+        <div>
+          <h3 class="text-white font-bold text-base mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 bg-unebGold rounded-full"></span>
+            Physical Head Office Address
+          </h3>
+          <address class="not-italic space-y-1.5 text-sm leading-relaxed">
+            <p class="font-semibold text-white">Uganda National Examinations Board (UNEB)</p>
+            <p>Plot 35, Martyrs Way, Ntinda</p>
+            <p>P.O. Box 7066, Kampala, Uganda</p>
+            <p class="text-xs text-slate-400 pt-1">Kyambogo Annex: Plot 1, Kyambogo Hill, Kampala</p>
+          </address>
+        </div>
+
+        <!-- Column 3: Quick Portal Navigation -->
+        <div>
+          <h3 class="text-white font-bold text-base mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 bg-unebGold rounded-full"></span>
+            Portal Quick Links
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#index.html" onclick="navigateTo('index', event)" class="hover:text-unebGold transition">&rarr; Home Page (index.html)</a></li>
+            <li><a href="#timetable.html" onclick="navigateTo('timetable', event)" class="hover:text-unebGold transition">&rarr; UACE 2026 Timetable (timetable.html)</a></li>
+            <li><a href="#guidelines.html" onclick="navigateTo('guidelines', event)" class="hover:text-unebGold transition">&rarr; Candidate Guidelines (guidelines.html)</a></li>
+            <li><a href="#helpdesk.html" onclick="navigateTo('helpdesk', event)" class="hover:text-unebGold transition">&rarr; Help Desk &amp; Malpractice (helpdesk.html)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Notice -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+        <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved.</p>
+        <p>Assessing for Quality Education &amp; National Development</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: MULTI-FILE PROJECT FOLDER SOURCE CODE VIEWER
+       Allows saving clean standalone index.html, timetable.html, guidelines.html, helpdesk.html & styles.css
+       ===================================================================== -->
+  <div id="code-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-unebNavy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">Project Folder Structure: <code class="text-unebGold">uneb-uace-2026-portal/</code></h3>
+          <p class="text-xs text-slate-300">Select any file below to copy its standalone HTML5/CSS code into your project folder.</p>
+        </div>
+        <button onclick="toggleCodeModal(false)" class="text-slate-300 hover:text-white p-1.5 rounded-lg bg-white/10 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- File Tabs -->
+      <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex flex-wrap gap-2">
+        <button onclick="showSourceTab('index.html')" class="src-tab bg-unebNavy text-white px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer">index.html</button>
+        <button onclick="showSourceTab('timetable.html')" class="src-tab bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer">timetable.html</button>
+        <button onclick="showSourceTab('guidelines.html')" class="src-tab bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer">guidelines.html</button>
+        <button onclick="showSourceTab('helpdesk.html')" class="src-tab bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer">helpdesk.html</button>
+        <button onclick="showSourceTab('styles.css')" class="src-tab bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer">styles.css</button>
+      </div>
+
+      <!-- Code Display Area -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-grow bg-slate-900 text-slate-100 font-mono text-xs">
+        <div class="flex justify-between items-center mb-3">
+          <span id="active-src-label" class="text-unebGold font-bold">index.html</span>
+          <button onclick="copyActiveSource()" id="copy-btn" class="bg-unebGold text-unebNavyDark font-sans font-bold px-3 py-1 rounded text-xs hover:bg-amber-400 cursor-pointer">
+            Copy File Code
+          </button>
+        </div>
+        <pre id="source-code-content" class="whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC: Multi-Page View Router, Timetable Filter & Code Inspector
+       ===================================================================== -->
+  <script>
+    // 1. Sample UACE 2026 Timetable Dataset
+    const uaceTimetableData = [
+      { date: "Mon, 09 Nov 2026", session: "Morning", time: "9:00 AM - 11:40 AM", code: "S101/1", subject: "General Paper (Paper 1)", duration: "2 hrs 40 mins" },
+      { date: "Tue, 10 Nov 2026", session: "Morning", time: "9:00 AM - 12:00 PM", code: "P425/1", subject: "Pure Mathematics (Paper 1)", duration: "3 hrs" },
+      { date: "Tue, 10 Nov 2026", session: "Afternoon", time: "2:00 PM - 5:00 PM", code: "P210/1", subject: "History: National Movements & New States (Paper 1)", duration: "3 hrs" },
+      { date: "Wed, 11 Nov 2026", session: "Morning", time: "9:00 AM - 11:30 AM", code: "P510/1", subject: "Physics (Paper 1)", duration: "2 hrs 30 mins" },
+      { date: "Wed, 11 Nov 2026", session: "Afternoon", time: "2:00 PM - 5:00 PM", code: "P220/1", subject: "Economics (Paper 1)", duration: "3 hrs" },
+      { date: "Thu, 12 Nov 2026", session: "Morning", time: "9:00 AM - 12:00 PM", code: "P425/2", subject: "Applied Mathematics (Paper 2)", duration: "3 hrs" },
+      { date: "Fri, 13 Nov 2026", session: "Morning", time: "9:00 AM - 11:45 AM", code: "P525/1", subject: "Chemistry (Paper 1)", duration: "2 hrs 45 mins" },
+      { date: "Mon, 16 Nov 2026", session: "Morning", time: "9:00 AM - 11:30 AM", code: "P530/1", subject: "Biology (Paper 1)", duration: "2 hrs 30 mins" },
+      { date: "Tue, 17 Nov 2026", session: "Afternoon", time: "2:00 PM - 5:00 PM", code: "P250/1", subject: "Geography: Physical Geography (Paper 1)", duration: "3 hrs" },
+      { date: "Wed, 18 Nov 2026", session: "Morning", time: "9:00 AM - 12:00 PM", code: "P230/1", subject: "Entrepreneurship Education (Paper 1)", duration: "3 hrs" }
+    ];
+
+    // 2. Render Timetable Rows
+    function renderTimetable(rows) {
+      const tbody = document.getElementById('timetable-body');
+      const emptyMsg = document.getElementById('timetable-empty');
+      tbody.innerHTML = '';
+
+      if (rows.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      rows.forEach(item => {
+        const badgeColor = item.session === 'Morning'
+          ? 'bg-amber-100 text-amber-900'
+          : 'bg-blue-100 text-blue-900';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="px-4 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${item.date}</td>
+          <td class="px-4 py-3.5 whitespace-nowrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${item.session}</span>
+            <span class="block text-xs text-slate-500 mt-0.5">${item.time}</span>
+          </td>
+          <td class="px-4 py-3.5 font-mono font-bold text-unebNavy whitespace-nowrap">${item.code}</td>
+          <td class="px-4 py-3.5 text-slate-800 font-medium">${item.subject}</td>
+          <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${item.duration}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // 3. Filter Timetable by Search Text & Session
+    function filterTimetable() {
+      const query = document.getElementById('timetable-search').value.toLowerCase().trim();
+      const session = document.getElementById('timetable-session-filter').value;
+
+      const filtered = uaceTimetableData.filter(row => {
+        const matchesText = row.subject.toLowerCase().includes(query) ||
+                            row.code.toLowerCase().includes(query) ||
+                            row.date.toLowerCase().includes(query);
+        const matchesSession = session === 'ALL' || row.session === session;
+        return matchesText && matchesSession;
+      });
+      renderTimetable(filtered);
+    }
+
+    // 4. Multi-Page View Router (Simulates index.html, timetable.html, guidelines.html, helpdesk.html)
+    function navigateTo(pageId, event) {
+      if (event) event.preventDefault();
+
+      // Hide all views
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.add('hidden');
+      });
+
+      // Show selected view
+      const targetView = document.getElementById('page-' + pageId);
+      if (targetView) {
+        targetView.classList.remove('hidden');
+      }
+
+      // Update active navigation link styling
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.remove('text-slate-200', 'hover:bg-white/10', 'hover:text-white');
+          link.classList.add('bg-unebGold', 'text-unebNavyDark', 'shadow-sm');
+        } else {
+          link.classList.remove('bg-unebGold', 'text-unebNavyDark', 'shadow-sm');
+          link.classList.add('text-slate-200', 'hover:bg-white/10', 'hover:text-white');
+        }
+      });
+
+      // Update file breadcrumb badge
+      document.getElementById('current-file-badge').textContent = `uneb-uace-2026-portal/${pageId}.html`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. Help Desk Anonymous Toggle & Form Submission
+    function toggleAnonymousFields() {
+      const isAnon = document.getElementById('anonymous-toggle').checked;
+      const fields = document.getElementById('reporter-identity-fields');
+      if (isAnon) {
+        fields.classList.add('opacity-40', 'pointer-events-none');
+      } else {
+        fields.classList.remove('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    function handleReportSubmit(event) {
+      event.preventDefault();
+      const randomRef = 'UNEB-2026-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('ticket-ref').textContent = randomRef;
+      document.getElementById('report-confirmation').classList.remove('hidden');
+      document.getElementById('malpractice-form').reset();
+      toggleAnonymousFields();
+    }
+
+    // 6. Standalone Multi-Page Source Code Templates for Project Folder Export
+    const projectFiles = {
+      'styles.css': `/* =========================================================
+   UNEB UACE 2026 Candidate Support Portal - Shared Stylesheet
+   Save inside: uneb-uace-2026-portal/styles.css
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+  line-height: 1.6;
+}
+.top-flag-bar {
+  height: 6px;
+  background: linear-gradient(to right, #000000 33.3%, #f4b400 33.3% 66.6%, #b91c1c 66.6%);
+}
+header {
+  background-color: #0b2240;
+  color: #ffffff;
+  padding: 1.25rem 5%;
+  border-bottom: 4px solid #f4b400;
+}
+header h1 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  background-color: rgba(255,255,255,0.1);
+}
+nav a.active, nav a:hover {
+  background-color: #f4b400;
+  color: #061529;
+}
+main {
+  max-width: 1050px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+section, article {
+  background: #ffffff;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+h2 { color: #0b2240; margin-bottom: 0.85rem; }
+ol { padding-left: 1.5rem; margin-top: 0.75rem; }
+ol li { margin-bottom: 0.6rem; }
+ul.square-bullets {
+  list-style-type: square;
+  padding-left: 1.5rem;
+  margin-top: 0.75rem;
+}
+ul.square-bullets li { margin-bottom: 0.6rem; }
+article.malpractice-notice {
+  background-color: #fef2f2;
+  border-left: 6px solid #b91c1c;
+}
+article.malpractice-notice p { margin-bottom: 0.85rem; }
+footer {
+  background-color: #061529;
+  color: #e2e8f0;
+  padding: 1.75rem 5%;
+  text-align: center;
+  border-top: 4px solid #f4b400;
+  margin-top: 2.5rem;
+}`,
+      'index.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-flag-bar"></div>
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="timetable.html">Examination Timetable</a></li>
+        <li><a href="guidelines.html">Candidate Guidelines</a></li>
+        <li><a href="helpdesk.html">Help Desk &amp; Malpractice</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Portal Introduction & Ordered List of Exam Day Steps -->
+    <section>
+      <h2>Welcome &amp; Mandatory Steps on Examination Day</h2>
+      <p>
+        The UNEB UACE 2026 Candidate Support Portal assists Senior Six candidates, parents, and guardians with verified examination dates, examination room rules, and malpractice reporting channels. Every candidate must follow these six steps on the day of each paper:
+      </p>
+      <ol>
+        <li>Arrive at the examination centre at least 30 minutes before the paper starts.</li>
+        <li>Present your official UNEB UACE 2026 Registration Card and valid School ID at the entrance.</li>
+        <li>Undergo mandatory physical security screening by authorized invigilators.</li>
+        <li>Locate your assigned desk and verify that the question paper code matches your timetable.</li>
+        <li>Write your full name, Centre Number, and Index Number accurately on the answer booklet.</li>
+        <li>Stop writing immediately when time is called and remain silent until all scripts are collected.</li>
+      </ol>
+    </section>
+
+    <!-- Section 2: Unordered List with Square Bullets -->
+    <section>
+      <h2>Items to Carry or Not to Carry into the Examination Room</h2>
+      <p>Candidates are inspected before entering the hall. Observe the following checklist:</p>
+      <ul class="square-bullets">
+        <li><strong>Carry:</strong> Blue or black ballpoint pens and sharpened HB pencils.</li>
+        <li><strong>Carry:</strong> A clear transparent mathematical/geometry set and 30 cm ruler.</li>
+        <li><strong>Carry:</strong> A non-programmable scientific calculator (for approved subjects).</li>
+        <li><strong>Carry:</strong> Original UNEB UACE 2026 Registration Slip and School Identity Card.</li>
+        <li><strong>Do Not Carry:</strong> Mobile phones, smartwatches, or wireless earbuds.</li>
+        <li><strong>Do Not Carry:</strong> Loose rough paper, textbooks, or revision notes.</li>
+        <li><strong>Do Not Carry:</strong> Programmable calculators or unauthorized formula sheets.</li>
+        <li><strong>Do Not Carry:</strong> Opaque pencil tins or liquid correction fluid (Tipp-Ex).</li>
+      </ul>
+    </section>
+
+    <!-- Article: Official UNEB Reminder on Malpractice -->
+    <article class="malpractice-notice">
+      <h2>Official UNEB Reminder Against Examination Malpractice</h2>
+      <p>
+        The Uganda National Examinations Board (UNEB) reminds all UACE 2026 candidates, parents, and school staff that examination malpractice—including smuggling unauthorized notes, using electronic devices, impersonation, or sharing purported papers—is strictly prohibited.
+      </p>
+      <p>
+        Under the UNEB Act (2021), any candidate implicated in malpractice will have their entire UACE 2026 results cancelled, while accomplices face arrest, prosecution, heavy fines, or imprisonment. Report any suspected malpractice immediately via our Help Desk page.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>Contact Us:</strong> Toll-Free 0800-111-427 / 0800-211-077 | Email: uneb@uneb.ac.ug</p>
+    <p><strong>Physical Address:</strong> Plot 35, Martyrs Way, Ntinda, P.O. Box 7066, Kampala, Uganda</p>
+    <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved.</p>
+  </footer>
+</body>
+</html>`,
+      'timetable.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable - UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-flag-bar"></div>
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timetable.html" class="active">Examination Timetable</a></li>
+        <li><a href="guidelines.html">Candidate Guidelines</a></li>
+        <li><a href="helpdesk.html">Help Desk &amp; Malpractice</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>UACE 2026 Official Examination Timetable</h2>
+      <p>Morning sessions begin at 9:00 AM and afternoon sessions begin at 2:00 PM.</p>
+      <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse; margin-top:1rem;">
+        <thead style="background:#0b2240; color:#fff;">
+          <tr><th>Date</th><th>Session</th><th>Code</th><th>Subject Paper</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mon, 09 Nov 2026</td><td>Morning (9:00 AM)</td><td>S101/1</td><td>General Paper 1</td></tr>
+          <tr><td>Tue, 10 Nov 2026</td><td>Morning (9:00 AM)</td><td>P425/1</td><td>Pure Mathematics 1</td></tr>
+          <tr><td>Wed, 11 Nov 2026</td><td>Morning (9:00 AM)</td><td>P510/1</td><td>Physics 1</td></tr>
+          <tr><td>Fri, 13 Nov 2026</td><td>Morning (9:00 AM)</td><td>P525/1</td><td>Chemistry 1</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Contact Us:</strong> Toll-Free 0800-111-427 / 0800-211-077 | Email: uneb@uneb.ac.ug</p>
+    <p><strong>Physical Address:</strong> Plot 35, Martyrs Way, Ntinda, P.O. Box 7066, Kampala, Uganda</p>
+    <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved.</p>
+  </footer>
+</body>
+</html>`,
+      'guidelines.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guidelines - UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-flag-bar"></div>
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timetable.html">Examination Timetable</a></li>
+        <li><a href="guidelines.html" class="active">Candidate Guidelines</a></li>
+        <li><a href="helpdesk.html">Help Desk &amp; Malpractice</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Candidate Conduct &amp; Special Needs Accommodations</h2>
+      <p>Candidates must wear full school uniform, arrive 30 minutes early, and maintain strict silence inside the examination hall. Registered Special Needs Education (SNE) candidates receive 45 minutes of extra time per paper.</p>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Contact Us:</strong> Toll-Free 0800-111-427 / 0800-211-077 | Email: uneb@uneb.ac.ug</p>
+    <p><strong>Physical Address:</strong> Plot 35, Martyrs Way, Ntinda, P.O. Box 7066, Kampala, Uganda</p>
+    <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved.</p>
+  </footer>
+</body>
+</html>`,
+      'helpdesk.html': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Desk - UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-flag-bar"></div>
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timetable.html">Examination Timetable</a></li>
+        <li><a href="guidelines.html">Candidate Guidelines</a></li>
+        <li><a href="helpdesk.html" class="active">Help Desk &amp; Malpractice</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Report Examination Malpractice Confidentially</h2>
+      <p>Call our 24/7 Toll-Free Whistleblower Hotline on <strong>0800-111-427</strong> or submit details below:</p>
+      <form style="margin-top:1rem;">
+        <p><label>Centre Number / District:<br><input type="text" required style="width:100%; padding:8px; margin-top:4px;"></label></p><br>
+        <p><label>Incident Details:<br><textarea rows="4" required style="width:100%; padding:8px; margin-top:4px;"></textarea></label></p><br>
+        <button type="submit" style="background:#b91c1c; color:#fff; padding:10px 18px; border:none; border-radius:6px; font-weight:bold;">Submit Report</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Contact Us:</strong> Toll-Free 0800-111-427 / 0800-211-077 | Email: uneb@uneb.ac.ug</p>
+    <p><strong>Physical Address:</strong> Plot 35, Martyrs Way, Ntinda, P.O. Box 7066, Kampala, Uganda</p>
+    <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved.</p>
+  </footer>
+</body>
+</html>`
+    };
+
+    function toggleCodeModal(show) {
+      const modal = document.getElementById('code-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        showSourceTab('index.html');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function showSourceTab(filename) {
+      document.getElementById('active-src-label').textContent = filename;
+      document.getElementById('source-code-content').textContent = projectFiles[filename];
+
+      document.querySelectorAll('.src-tab').forEach(btn => {
+        if (btn.textContent.trim() === filename) {
+          btn.className = 'src-tab bg-unebNavy text-white px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer';
+        } else {
+          btn.className = 'src-tab bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-mono font-bold cursor-pointer';
+        }
+      });
+    }
+
+    function copyActiveSource() {
+      const text = document.getElementById('source-code-content').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      const copyBtn = document.getElementById('copy-btn');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy File Code'; }, 1800);
+    }
+
+    // Initialize default timetable data on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimetable(uaceTimetableData);
+    });
+  </script>
+</body>
+</html>
